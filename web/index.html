@@ -175,7 +175,7 @@
         </div>
         <div id="qrFlow" style="display:flex;flex-direction:column;gap:16px;">
             <div class="qr-wrap" id="qrBox"><div class="ph">No QR</div></div>
-            <p class="hint" id="hint">Smart Life: <strong>scan</strong>, then confirm.</p>
+            <p class="hint" id="hint">Smart Life, Tuya Smart or LittleElf: <strong>scan</strong>, then confirm.</p>
             <div class="actions">
               <button class="pri" id="btnQr">Create QR</button>
               <button class="ghost" id="btnOutQr">Sign out</button>
@@ -291,7 +291,7 @@
 
       $("hint").innerHTML = s.message
         ? (s.pollCount ? (s.message + " · Poll " + s.pollCount) : s.message)
-        : "Smart Life: <strong>scan</strong>, then confirm.";
+        : "Smart Life, Tuya Smart or LittleElf: <strong>scan</strong>, then confirm.";
 
       const box = $("qrBox");
       if (s.hasQr) {

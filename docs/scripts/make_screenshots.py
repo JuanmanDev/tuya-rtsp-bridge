@@ -22,7 +22,7 @@ REGIONS = {
 
 EMPTY = {
     "phase": "idle",
-    "message": "Create a QR code, then scan it with Smart Life.",
+    "message": "Create a QR code, then scan it with the app that owns the camera (Smart Life, Tuya Smart or LittleElf).",
     "loggedIn": False,
     "hasQr": False,
     "qrId": "",

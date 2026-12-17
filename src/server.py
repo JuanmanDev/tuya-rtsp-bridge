@@ -239,7 +239,7 @@ def start_qr_flow(region_id: str) -> None:
         client.set_region(region_id)
     client.generate_qr()
     gen = client.generation
-    set_phase("waiting", "Scan the QR with Smart Life / Tuya Smart and confirm.")
+    set_phase("waiting", t("msg_qr"))
     threading.Thread(target=_poll_worker, args=(gen,), daemon=True).start()
 
 

@@ -11,6 +11,10 @@
 
 Keep the window open and **confirm** in the phone. A pending poll (`result: true` without a user id) is normal.
 
+### LittleElf or another brand app, not Smart Life
+
+LittleElf (Litokam) and similar cameras are Tuya under another app name. Scan the QR **with that app**, not with Smart Life. Email and password login only knows Smart Life / Tuya Smart accounts, so a LittleElf password usually fails even when it is correct. When the QR session expires, create a new QR and scan again. Cloud PTZ needs the email login, so it stays unavailable for those accounts. LAN PTZ still works.
+
 ### The QR is tiny / a horizontal slit / unscannable (Windows)
 
 Fixed in **1.2.4+**: the GUI draws the QR on a fixed **320×320** canvas (NEAREST pixels), not a Tk Label that collapses to character cells. Update the app / rebuild the Setup. If the box still says “No QR”, click **Create QR** and wait for the image — empty placeholder is normal before that.
