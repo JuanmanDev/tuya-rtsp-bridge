@@ -3,6 +3,7 @@
 ## Unreleased
 
 - LAN PTZ works on v3.3 cameras that only answer the `device22` status query. The probe used to fail, so every PTZ stop rescanned the LAN and the camera overshot.
+- `/hd` stays on the main stream. The HD request is repeated after connecting and then every minute, because some cameras ignore the first one and keep sending 640x360.
 
 ## 1.3.2
 

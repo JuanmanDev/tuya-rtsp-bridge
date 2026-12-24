@@ -367,7 +367,7 @@ func (wb *WebRTCBridge) setupPeerConnection(webRTCConfig *tuya.WebRTCConfig) err
 			core.Logger.Info().Msgf("WebRTC connection established")
 
 			if !wb.isHEVC && wb.resolution == "hd" {
-				_ = wb.cameraClient.SendResolution(0)
+				go wb.keepHD(wb.cameraClient)
 				wb.waiter.Done(nil)
 			}
 		}
@@ -650,5 +650,25 @@ func (wb *WebRTCBridge) handleError(err error) {
 	if wb.OnError != nil {
 		wb.waiter.Done(err)
 		wb.OnError(err)
+	}
+}
+
+// keepHD asks for the main stream more than once. Some cameras ignore a single
+// request sent right after the connection comes up and stay on the sub stream.
+func (wb *WebRTCBridge) keepHD(cc *tuya.MQTTCameraClient) {
+	delays := []time.Duration{0, 1 * time.Second, 2 * time.Second, 3 * time.Second, 5 * time.Second}
+	for i := 0; ; i++ {
+		delay := 60 * time.Second
+		if i < len(delays) {
+			delay = delays[i]
+		}
+		timer := time.NewTimer(delay)
+		select {
+		case <-wb.ctx.Done():
+			timer.Stop()
+			return
+		case <-timer.C:
+		}
+		_ = cc.SendResolution(0)
 	}
 }
