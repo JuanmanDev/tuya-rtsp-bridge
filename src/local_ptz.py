@@ -395,6 +395,16 @@ class LocalPtz:
             st = d.status()
         except Exception:
             return False
+        if st is None:
+            # Some v3.3 cameras (e.g. product ypw676a5epnojkbw) ignore the default
+            # status query and only answer the "device22" one with explicit DPs.
+            d = tinytuya.Device(device_id, ip, key, dev_type="device22", version=ver)
+            d.set_socketTimeout(2.0)
+            d.set_dpsUsed({PTZ_DP: None})
+            try:
+                st = d.status()
+            except Exception:
+                return False
         if not isinstance(st, dict):
             return False
         if st.get("Error") or st.get("Err"):

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- LAN PTZ works on v3.3 cameras that only answer the `device22` status query. The probe used to fail, so every PTZ stop rescanned the LAN and the camera overshot.
+
 ## 1.3.2
 
 - **Two-way audio (talk to the camera) for Frigate.** The Talk button in Frigate's live view plays through the camera speaker. Verified end to end with Frigate + go2rtc 1.9.14 and a Tuya camera with speaker.
